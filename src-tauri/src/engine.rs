@@ -67,10 +67,9 @@ pub fn updated(state: &AppState) {
                 include_bytes!("../icons/tray-happy.png")
             };
             if let Ok(icon) = tauri::image::Image::from_bytes(icon) {
-                let _ = tray.set_icon(Some(icon));
-                // set_icon drops template mode; without it macOS draws the artwork's own black
-                // instead of tinting it to match the menu bar like every other status icon.
-                let _ = tray.set_icon_as_template(true);
+                // Templated, so macOS tints the artwork to match the menu bar like every other
+                // status icon instead of drawing its own black.
+                let _ = tray.set_icon_templated(Some(icon));
             }
             let _ = tray.set_title(if count > 0 {
                 Some(count.to_string())
