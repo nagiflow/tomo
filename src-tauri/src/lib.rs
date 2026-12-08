@@ -768,10 +768,9 @@ pub fn run() {
                 .visible(false)
                 .build()?;
             TrayIconBuilder::with_id("tomo")
-                .icon(tauri::image::Image::from_bytes(include_bytes!(
+                .icon_templated(tauri::image::Image::from_bytes(include_bytes!(
                     "../icons/tray.png"
                 ))?)
-                .icon_as_template(true)
                 .menu(&menu)
                 .show_menu_on_left_click(false)
                 .on_menu_event(|app, event| match event.id.as_ref() {
